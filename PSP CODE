@@ -1,63 +1,54 @@
 #include <stdio.h>
+#include <math.h>
 
-// Function for addition
-float add(float a, float b)
+// Function for Addition
+double add(double a, double b)
 {
     return a + b;
 }
 
-// Function for subtraction
-float subtract(float a, float b)
+// Function for Subtraction
+double subtract(double a, double b)
 {
     return a - b;
 }
 
-// Function for multiplication
-float multiply(float a, float b)
+// Function for Multiplication
+double multiply(double a, double b)
 {
     return a * b;
 }
 
-// Function for division
-float divide(float a, float b)
+// Function for Division
+double divide(double a, double b)
 {
     return a / b;
 }
 
-// Function for square root
-float squareRoot(float n)
+// Function for Modulus
+int modulus(int a, int b)
 {
-    float x = n, y = 1, e = 0.0001;
-
-    while(x - y > e || y - x > e)
-    {
-        x = (x + y) / 2;
-        y = n / x;
-    }
-
-    return x;
+    return a % b;
 }
 
-// Function for power
-float power(float a, int b)
+// Function for Square Root
+double squareRoot(double n)
 {
-    float result = 1;
-    int i;
-
-    for(i = 1; i <= b; i++)
-    {
-        result = result * a;
-    }
-
-    return result;
+    return sqrt(n);
 }
 
-// Function for factorial
-int factorial(int n)
+// Function for Power
+double power(double a, double b)
 {
-    int fact = 1, i;
+    return pow(a, b);
+}
 
-    for(i = 1; i <= n; i++)
+// Function for Factorial
+long long factorial(int n)
+{
+    long long fact = 1;
+
+    for (int i = 1; i <= n; i++)
     {
         fact = fact * i;
     }
@@ -65,26 +56,17 @@ int factorial(int n)
     return fact;
 }
 
+// Main Function
 int main()
 {
-    int choice, a, b, n;
-    float x, y, angle;
-
-    printf("\n====================================\n");
-    printf("       MENU DRIVEN CALCULATOR\n");
-    printf("====================================\n");
-
-    printf("\nProject Team Members:\n");
-    printf("1. Kaif Shaikh\n");
-    printf("2. Atharva Bhasale\n");
-    printf("3. Rupesh Shimpi\n");
-    printf("4. Atharva Gavde\n");
-
-    printf("\n====================================\n");
+    int choice;
+    double a, b, result;
+    int x, y, n;
+    double angle;
 
     do
     {
-        printf("\n===== CALCULATOR MENU =====\n");
+        printf("\n===== SCIENTIFIC CALCULATOR =====\n");
         printf("1. Addition\n");
         printf("2. Subtraction\n");
         printf("3. Multiplication\n");
@@ -99,95 +81,93 @@ int main()
         printf("\nEnter your choice: ");
         scanf("%d", &choice);
 
-        switch(choice)
+        switch (choice)
         {
             case 1:
                 printf("Enter two numbers: ");
-                scanf("%f %f", &x, &y);
-                printf("Result = %.2f", add(x, y));
+                scanf("%lf %lf", &a, &b);
+                printf("Result = %.2lf\n", add(a, b));
                 break;
 
             case 2:
                 printf("Enter two numbers: ");
-                scanf("%f %f", &x, &y);
-                printf("Result = %.2f", subtract(x, y));
+                scanf("%lf %lf", &a, &b);
+                printf("Result = %.2lf\n", subtract(a, b));
                 break;
 
             case 3:
                 printf("Enter two numbers: ");
-                scanf("%f %f", &x, &y);
-                printf("Result = %.2f", multiply(x, y));
+                scanf("%lf %lf", &a, &b);
+                printf("Result = %.2lf\n", multiply(a, b));
                 break;
 
             case 4:
                 printf("Enter two numbers: ");
-                scanf("%f %f", &x, &y);
+                scanf("%lf %lf", &a, &b);
 
-                if(y != 0)
-                    printf("Result = %.2f", divide(x, y));
+                if (b != 0)
+                    printf("Result = %.2lf\n", divide(a, b));
                 else
-                    printf("Division by zero is not possible.");
+                    printf("Error! Division by zero is not allowed.\n");
                 break;
 
             case 5:
                 printf("Enter two integers: ");
-                scanf("%d %d", &a, &b);
+                scanf("%d %d", &x, &y);
 
-                if(b != 0)
-                    printf("Result = %d", a % b);
+                if (y != 0)
+                    printf("Result = %d\n", modulus(x, y));
                 else
-                    printf("Modulus by zero is not possible.");
+                    printf("Error! Modulus by zero is not allowed.\n");
                 break;
 
             case 6:
                 printf("Enter a number: ");
-                scanf("%f", &x);
+                scanf("%lf", &a);
 
-                if(x < 0)
-                    printf("Invalid number.");
-                else if(x == 0)
-                    printf("Square Root = 0");
+                if (a >= 0)
+                    printf("Square Root = %.2lf\n", squareRoot(a));
                 else
-                    printf("Square Root = %.2f", squareRoot(x));
+                    printf("Error! Negative number has no real square root.\n");
                 break;
 
             case 7:
-                printf("Enter base and positive exponent: ");
-                scanf("%f %d", &x, &n);
-
-                if(n < 0)
-                    printf("Enter a non-negative exponent.");
-                else
-                    printf("Result = %.2f", power(x, n));
+                printf("Enter base and exponent: ");
+                scanf("%lf %lf", &a, &b);
+                printf("Result = %.2lf\n", power(a, b));
                 break;
 
             case 8:
-                printf("Enter a number (0 to 12): ");
+                printf("Enter a non-negative integer (0-20): ");
                 scanf("%d", &n);
 
-                if(n < 0 || n > 12)
-                    printf("Invalid number.");
+                if (n >= 0 && n <= 20)
+                    printf("Factorial = %lld\n", factorial(n));
                 else
-                    printf("Factorial = %d", factorial(n));
+                    printf("Error! Enter a number between 0 and 20.\n");
                 break;
 
             case 9:
+                printf("\n--- TRIGONOMETRIC FUNCTIONS ---\n");
                 printf("Enter angle in degrees: ");
-                scanf("%f", &angle);
+                scanf("%lf", &angle);
 
-                printf("Trigonometric functions require additional formulas.");
-                printf("\nAngle entered = %.2f degrees", angle);
+                angle = angle * 3.141592653589793 / 180.0;
+
+                printf("Sine = %.4lf\n", sin(angle));
+                printf("Cosine = %.4lf\n", cos(angle));
+                printf("Tangent = %.4lf\n", tan(angle));
                 break;
 
             case 10:
-                printf("Thank you for using our calculator!");
+                printf("Thank you for using Scientific Calculator!\n");
                 break;
 
             default:
-                printf("Invalid choice!");
+                printf("Invalid choice! Please try again.\n");
         }
 
-    } while(choice != 10);
+    } while (choice != 10);
 
     return 0;
 }
